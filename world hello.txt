@@ -1,0 +1,205 @@
+0<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>My Very First Hello World</title>
+  <meta name="description" content="Single-file Hello World page with HTML, CSS and JavaScript." />
+  <style>
+    /* --- Basic reset --- */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html,body { height: 100%; }
+
+    /* --- Layout --- */
+    body {
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #f8fafc 0%, #e6eef8 100%);
+      color: #0f172a;
+      padding: 2rem;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .card {
+      width: min(720px, 95vw);
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(15,23,42,0.08);
+      padding: 2.25rem;
+      text-align: center;
+      border: 1px solid rgba(15,23,42,0.04);
+    }
+
+    h1 {
+      font-size: clamp(1.6rem, 4.5vw, 2.4rem);
+      line-height: 1.05;
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.02em;
+    }
+
+    p.lead {
+      color: #334155;
+      margin-bottom: 1.25rem;
+    }
+
+    .greeting {
+      display: inline-block;
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(59,130,246,0.12), rgba(16,185,129,0.08));
+      border: 1px solid rgba(59,130,246,0.08);
+      font-weight: 600;
+      transition: transform 250ms ease, box-shadow 250ms ease;
+    }
+
+    .greeting.animate {
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 8px 18px rgba(59,130,246,0.08);
+    }
+
+    .controls {
+      display: flex;
+      gap: 0.75rem;
+      justify-content: center;
+      margin-top: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    button {
+      appearance: none;
+      border: none;
+      padding: 0.6rem 0.9rem;
+      font-size: 0.95rem;
+      border-radius: 10px;
+      cursor: pointer;
+      background: linear-gradient(180deg, #0ea5e9 0%, #0284c7 100%);
+      color: white;
+      box-shadow: 0 6px 16px rgba(2,132,199,0.18);
+      transition: transform 160ms ease, box-shadow 160ms ease, opacity 160ms ease;
+    }
+
+    button.secondary {
+      background: transparent;
+      color: #0f172a;
+      border: 1px solid rgba(15,23,42,0.06);
+      box-shadow: none;
+    }
+
+    button:active { transform: translateY(1px) scale(0.998); }
+    button:focus { outline: 3px solid rgba(2,132,199,0.14); }
+
+    footer {
+      margin-top: 1.5rem;
+      color: #64748b;
+      font-size: 0.85rem;
+    }
+
+    /* small screen adjustments */
+    @media (max-width: 420px) {
+      .card { padding: 1.25rem; }
+      p.lead { font-size: 0.95rem; }
+    }
+  </style>
+</head>
+<body>
+  <main class="card" role="main">
+    <h1>Your very first <span class="greeting" id="greeting">Hello, world!</span></h1>
+    <p class="lead">A single file containing <strong>HTML</strong>, <strong>CSS</strong> and <strong>JavaScript</strong>. Try the buttons below to interact.</p>
+
+    <div class="controls" role="region" aria-label="Controls">
+      <button id="customizeBtn" title="Personalize the greeting">Personalize</button>
+      <button id="surpriseBtn" class="secondary" title="Random greeting">Surprise me</button>
+      <button id="resetBtn" class="secondary" title="Reset to Hello, world!">Reset</button>
+    </div>
+
+    <footer>
+      Tip: open your browser's developer console (F12) to see messages from the page.
+    </footer>
+  </main>
+
+  <script>
+    // Small, commented JavaScript — perfect for beginners.
+    (function () {
+      const greetingEl = document.getElementById('greeting');
+      const customizeBtn = document.getElementById('customizeBtn');
+      const surpriseBtn = document.getElementById('surpriseBtn');
+      const resetBtn = document.getElementById('resetBtn');
+
+      const defaultText = 'Hello, world!';
+      const samples = [
+        'Hello, world!',
+        'Hola, mundo!',
+        'Bonjour le monde!',
+        'こんにちは世界 (Konnichiwa Sekai)!',
+        'Привет, мир!',
+        'Hej världen!',
+        'Ciao, mondo!',
+        'Olá, mundo!'
+      ];
+
+      console.log('Hello — this page was loaded. Greetings are ready.');
+
+      // tiny helper to animate the greeting briefly
+      function pulse() {
+        greetingEl.classList.add('animate');
+        setTimeout(() => greetingEl.classList.remove('animate'), 350);
+      }
+
+      // personalize via prompt (accessible fallback)
+      customizeBtn.addEventListener('click', () => {
+        const name = prompt('What is your name? (leave blank to cancel)');
+        if (name === null) return; // user cancelled
+        const trimmed = String(name).trim();
+        if (trimmed === '') {
+          alert('No name entered — keeping current greeting.');
+          return;
+        }
+        greetingEl.textContent = `Hello, ${trimmed}!`;
+        pulse();
+        console.log('Personalized to:', trimmed);
+      });
+
+      // choose a random sample greeting
+      surpriseBtn.addEventListener('click', () => {
+        const pick = samples[Math.floor(Math.random() * samples.length)];
+        greetingEl.textContent = pick;
+        pulse();
+        console.log('Surprise picked:', pick);
+      });
+
+      // reset to default
+      resetBtn.addEventListener('click', () => {
+        greetingEl.textContent = defaultText;
+        pulse();
+        console.log('Reset to default');
+      });
+
+      // Make enter/space activate focused buttons — native for <button>, but good to log
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'g' && (e.ctrlKey || e.metaKey)) {
+          // ctrl/cmd+g toggles through sample greetings for fun
+          const current = greetingEl.textContent;
+          const idx = samples.indexOf(current);
+          const next = samples[(idx + 1) % samples.length] || samples[0];
+          greetingEl.textContent = next;
+          pulse();
+          console.log('Ctrl/Cmd+G switched greeting to:', next);
+        }
+      });
+
+      // small progressive enhancement: prefer-reduced-motion respect
+      (function respectReduceMotion() {
+        const m = window.matchMedia('(prefers-reduced-motion: reduce)');
+        if (m.matches) {
+          greetingEl.style.transition = 'none';
+        }
+      })();
+
+      // initial little animation on page load
+      window.addEventListener('load', () => setTimeout(pulse, 220));
+    })();
+  </script>
+</body>
+</html>
